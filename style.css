@@ -1,0 +1,150 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#ff0080,#7928ca,#2afadf,#ff9a00);
+    background-size:400% 400%;
+    animation:bgMove 10s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+.container{
+    color:white;
+    padding:20px;
+    z-index:10;
+}
+
+.birthday-title{
+    font-size:4rem;
+    animation:bounce 1.5s infinite;
+    text-shadow:0 0 20px white;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+.message{
+    margin-top:20px;
+    font-size:1.3rem;
+    line-height:1.8;
+    animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.gift-container{
+    margin-top:40px;
+}
+
+.gift-box{
+    font-size:120px;
+    cursor:pointer;
+    transition:0.5s;
+    animation:shake 2s infinite;
+}
+
+.gift-box:hover{
+    transform:scale(1.2) rotate(10deg);
+}
+
+@keyframes shake{
+    0%,100%{transform:rotate(0)}
+    25%{transform:rotate(-10deg)}
+    75%{transform:rotate(10deg)}
+}
+
+.hidden-message{
+    margin-top:30px;
+    font-size:2rem;
+    opacity:0;
+    transform:scale(0);
+    transition:1s;
+}
+
+.hidden-message.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    font-size:60px;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+.sparkle{
+    position:absolute;
+    color:white;
+    animation:sparkle 2s linear infinite;
+}
+
+@keyframes sparkle{
+    0%{
+        opacity:0;
+        transform:scale(0);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.5);
+    }
+    100%{
+        opacity:0;
+        transform:scale(0);
+    }
+}
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    animation:confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall{
+    from{
+        transform:translateY(-100vh) rotate(0);
+    }
+    to{
+        transform:translateY(120vh) rotate(720deg);
+    }
+}
